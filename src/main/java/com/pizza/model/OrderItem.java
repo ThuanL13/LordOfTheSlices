@@ -6,5 +6,5 @@ public interface OrderItem {
     // Returning price for every order item
     BigDecimal getPrice();
     // Returning description for every order item
-    BigDecimal getDescription();
+    String getDescription();
 }
