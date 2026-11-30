@@ -1,4 +1,10 @@
 package com.pizza.model;
 
-public class PizzaSize {
+public enum PizzaSize {
+    // Smallest pizza option
+    PERSONAL,
+    // Medium option
+    MEDIUM,
+    //  Large option
+    LARGE
 }
