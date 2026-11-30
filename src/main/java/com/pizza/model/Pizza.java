@@ -3,7 +3,9 @@ package com.pizza.model;
 import java.math.BigDecimal;
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
+import java.lang.StringBuilder;
 
 public class Pizza implements OrderItem{
     // Stores selected pizza size
@@ -108,6 +110,44 @@ public class Pizza implements OrderItem{
     // Builds and returns description of pizza
     @Override
     public String getDescription() {
-
+        // Creates Stringbuilder to build description
+        StringBuilder description = new StringBuilder();
+        // Adds pizza size
+        description.append(size);
+        // Adds the word "pizza"
+        description.append(" pizza ");
+        // Adds crust info
+        description.append(", ")
+                .append(crust)
+                .append(" crust");
+        // Adds stuffed crust info if chosen
+        if (stuffedCrust) {
+            description.append(", stuffed crust");
+        }
+        // Adds topping info if chosen
+        if (!toppings.isEmpty()) {
+            // Adds "toppings"
+            description.append(", toppings: ");
+            // Creates list to store topping description
+            List<String> toppingDescriptions = toppings.entrySet()
+                    .stream()
+                    // Converts each topping entry to text for reading
+                    .map(entry -> entry.getKey() +
+                            " x" + entry.getValue())
+                    .toList(); // Collects description to list
+            // Joins topping descriptions with commas
+            description.append(String.join(", ", toppingDescriptions));
+        }
+        // Adds sauce info if sauces exist
+        if (!sauces.isEmpty()) {
+            // Adds "sauces"
+            description.append(", sauces: ");
+            // Converts sauce enum values to text for reading, and joins with commas
+            description.append(sauces.stream()
+                    .map(Sauce::name)
+                    .sorted()
+                    .collect(java.util.stream.Collectors.joining(", ")));
+        }
+        return description.toString();
     }
 }
