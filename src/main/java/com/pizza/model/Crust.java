@@ -6,5 +6,4 @@ public enum Crust {
     REGULAR,
     THICK,
     CAULIFLOWER,
-    STUFFED // option will add $1.00 to price
 }
