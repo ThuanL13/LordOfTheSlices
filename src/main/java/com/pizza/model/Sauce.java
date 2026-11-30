@@ -7,5 +7,4 @@ public enum Sauce {
     BBQ,
     BUFFALO,
     OLIVE_OIL,
-
 }
