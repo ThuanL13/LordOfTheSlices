@@ -1,5 +1,7 @@
 package com.pizza.model;
 
+import com.pizza.pricing.PizzaPricing;
+
 import java.math.BigDecimal;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -92,20 +94,8 @@ public class Pizza implements OrderItem{
     // Calculates and returns current price of pizza
     @Override
     public BigDecimal getPrice() {
-        // Stores base price depending on size
-        BigDecimal price = switch (size) {
-            // Personal - $8.50
-            case PERSONAL -> new BigDecimal("8.50");
-            // Medium - $12.00
-            case MEDIUM ->  new BigDecimal("12.00");
-            // Large - $16.50
-            case LARGE -> new BigDecimal("16.50");
-        };
-        // Adds $1.00 if stuffed crust was chosen
-        if (stuffedCrust) {
-            price = price.add(new BigDecimal("1.00"));
-        }
-        return price;
+        // Receives current pizza and reads size, toppings, and stuffed crust selection
+        return PizzaPricing.calculatePrice(this);
     }
     // Builds and returns description of pizza
     @Override
