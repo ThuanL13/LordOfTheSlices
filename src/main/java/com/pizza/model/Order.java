@@ -42,4 +42,24 @@ public class Order {
         }
         return subTotal;
     }
+    // Returns readable description of every item in order
+    public String getDescription() {
+        // Order with no items described as empty
+        if (items.isEmpty()) {
+            return "Order is empty";
+        }
+        // Builds description 1 item at a time
+        StringBuilder description = new StringBuilder();
+        // Adds each item description and price on own line
+        for (OrderItem item : items) {
+            description.append(item.getDescription())
+                    .append(" - $")
+                    .append(item.getPrice())
+                    .append(System.lineSeparator());
+        }
+        // Adds subtotal at end
+        description.append("Subtotal: $")
+                .append(getSubtotal());
+        return description.toString(); // Returns complete order
+    }
 }
