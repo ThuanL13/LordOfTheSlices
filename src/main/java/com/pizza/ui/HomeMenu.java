@@ -8,6 +8,7 @@ public class HomeMenu {
     // Displays home menu and returns selections
     public String showMenu() {
         while (true) {
+            System.out.println();
             System.out.println("================================");
             System.out.println("      LORD OF THE SLICES");
             System.out.println("================================");
@@ -15,9 +16,7 @@ public class HomeMenu {
             System.out.println("X) Exit");
             System.out.print("Please choose an option: ");
             // Reads user choice and trims extra spacing
-            String choice = read.nextLine().trim();
-            // Converts choice to uppercase
-            choice = choice.toUpperCase();
+            String choice = read.nextLine().trim().toUpperCase();
             // Return N when the customer wants to start an order
             if (choice.equals("N")) {
                 return "N";
