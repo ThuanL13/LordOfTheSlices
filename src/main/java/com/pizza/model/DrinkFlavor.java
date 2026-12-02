@@ -8,4 +8,5 @@ public enum DrinkFlavor {
     ORANGE_SODA,
     ICED_TEA,
     LEMONADE,
+    ORANGE_CREAM_SODA
 }
