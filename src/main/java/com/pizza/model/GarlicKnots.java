@@ -17,4 +17,27 @@ public class GarlicKnots implements OrderItem{
         // Stores quantity after validation
         this.quantity = quantity;
     }
+    // Returns quantity ordered
+    public int getQuantity() {
+        return quantity;
+    }
+    // Allows quantity to be changed
+    public void setQuantity(int quantity) {
+        // Making sure new quantity is valid
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Amount ordered must be more than 0.");
+        }
+        this.quantity = quantity;
+    }
+    // Calculating total price for all servings
+    @Override
+    public BigDecimal getPrice() {
+        // Multiplying price per serving by quantity
+        return PRICE_PER_ORDER.multiply(BigDecimal.valueOf(quantity));
+    }
+    // Returns description of order
+    @Override
+    public String getDescription() {
+        return quantity + " order(s) of Garlic Knots.";
+    }
 }
