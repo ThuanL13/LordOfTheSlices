@@ -24,14 +24,10 @@ public class OrderMenu {
 
             // Switches for options
             switch (choice) {
-                case "A":
-                case "D":
-                case "G":
-                case "C":
-                case "X":
+                case "A", "D", "G", "C", "X" -> {
                     return choice;
-                default:
-                    System.out.println("Invalid choice. Please retry.");
+                }
+                default -> System.out.println("Invalid choice. Please retry.");
             }
         }
     }
