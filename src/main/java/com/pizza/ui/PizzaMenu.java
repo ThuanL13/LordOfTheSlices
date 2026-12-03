@@ -63,7 +63,7 @@ public class PizzaMenu {
                 break;
             }
             pizza.addSauce(sauce);
-            System.out.println(formatName(sauce) + "added.");
+            System.out.println(formatName(sauce) + " added.");
         }
     }
     // Allows multiple toppings and quantities
