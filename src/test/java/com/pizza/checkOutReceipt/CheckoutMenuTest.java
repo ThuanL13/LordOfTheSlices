@@ -34,10 +34,28 @@ class CheckoutMenuTest {
     }
     // Preventing checkout with empty order
     @Test
-    void emptyORder() {
+    void emptyOrder() {
         Order order = new Order();
         Scanner read = new Scanner("");
         CheckoutMenu menu = new CheckoutMenu(read);
         assertFalse(menu.checkoutDisplay(order));
+    }
+    // Invalid input followed by valid confirmation
+    @Test
+    void invalidCheckoutInput() {
+        Order order = new Order();
+        order.addItem(new GarlicKnots(2));
+        Scanner read = new Scanner("Z\nhello\nc\n");
+        CheckoutMenu menu = new CheckoutMenu(read);
+        assertTrue(menu.checkoutDisplay(order));
+    }
+    // Confirming an order containing only garlic knots
+    @Test
+    void garlicKnotsOnly() {
+        Order order = new Order();
+        order.addItem(new GarlicKnots(33));
+        Scanner read = new Scanner("C\n");
+        CheckoutMenu menu = new CheckoutMenu(read);
+        assertTrue(menu.checkoutDisplay(order));
     }
 }
