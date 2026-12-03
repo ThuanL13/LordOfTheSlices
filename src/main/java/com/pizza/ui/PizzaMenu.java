@@ -6,6 +6,7 @@ import com.pizza.model.Sauce;
 import com.pizza.model.Topping;
 import java.util.Scanner;
 import java.util.Locale;
+import com.pizza.util.InputValidator;
 
 public class PizzaMenu {
     private final Scanner read;
@@ -46,7 +47,7 @@ public class PizzaMenu {
         System.out.println("1) Personal (8\") - $8.50");
         System.out.println("2) Medium (12\") - $12.00");
         System.out.println("3) Large (16\") - $16.50");
-        int choice = readNumber("Choose an option", 1,3);
+        int choice = InputValidator.readNumber(read,"Choose an option", 1,3);
         return switch (choice) {
             case 1 -> PizzaSize.PERSONAL;
             case 2 -> PizzaSize.MEDIUM;
@@ -75,7 +76,8 @@ public class PizzaMenu {
                 break;
             }
             // Asks how many portions customer wants
-            int quantity = readNumber("Enter number of portions: ", 1, Integer.MAX_VALUE);
+            int quantity = InputValidator.readNumber(read,"Enter number of portions: ",
+                    1, Integer.MAX_VALUE);
             // Add the selected quantity to the pizza
             pizza.addTopping(topping, quantity);
             System.out.println(quantity + " portions of " + formatName(topping) + " added.");
@@ -94,27 +96,12 @@ public class PizzaMenu {
         if (allowDone) {
             System.out.println("0) Done");
         }
-        int choice = readNumber("Choose an option: ", allowDone ?0 : 1, options.length);
+        int choice = InputValidator.readNumber(read,"Choose an option: ", allowDone ? 0 : 1, options.length);
         if (choice == 0) {
             return null;
         }
         // Arrays start index at 0
         return options[choice - 1];
-    }
-    // Reads and validates numeric input
-    private int readNumber(String prompt, int min, int max) {
-        while (true) {
-            System.out.println(prompt);
-            try {
-                int number = Integer.parseInt(read.nextLine().trim());
-                if (number >= min && number <= max) {
-                    return number;
-                }
-            }
-            catch (NumberFormatException e) {
-            }
-            System.out.println("Invalid choice. Please try again");
-        }
     }
     // reads and validates yes or no input
     private boolean readYesOrNo(String prompt) {
