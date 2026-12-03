@@ -16,6 +16,7 @@ public class CheckoutMenu {
         // Preventing checkout if order is empty
         if (order.isEmpty()) {
             System.out.println("Your order is empty.");
+            System.out.println("Please add a food or drink to checkout.");
             return false;
         }
         System.out.println();
