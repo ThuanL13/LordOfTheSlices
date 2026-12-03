@@ -2,7 +2,11 @@ package com.pizza;
 
 import com.pizza.model.Order;
 import com.pizza.ui.*;
-
+import com.pizza.checkOutReceipt.Receipt;
+import com.pizza.checkOutReceipt.ReceiptWriter;
+import com.pizza.checkOutReceipt.CheckoutMenu;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
@@ -38,6 +42,9 @@ public class Main {
         PizzaMenu pizzaMenu = new PizzaMenu(read);
         DrinkMenu drinkMenu = new DrinkMenu(read);
         GarlicKnotsMenu garlicKnotsMenu = new GarlicKnotsMenu(read);
+        // Initialized checkout and receipt writer
+        CheckoutMenu checkoutMenu = new CheckoutMenu(read);
+        ReceiptWriter receiptWriter = new ReceiptWriter();
         // Controls whether current order is active
         boolean ordering = true;
         while (ordering) {
@@ -50,16 +57,32 @@ public class Main {
                 case "D" -> order.addItem(drinkMenu.drinkDisplay());
                 // Creates and adds garlic knots
                 case "G" -> order.addItem(garlicKnotsMenu.garlicKnotsDisplay());
-                // Displays checkout summary
+                // Displays checkout summary and receipts
                 case "C" -> {
-                    if (order.isEmpty()) {
-                        System.out.println("Your order is empty.");
-                    }
-                    else {System.out.println();
-                        System.out.println("ORDER SUMMARY: ");
-                        System.out.println(order.getDescription());
-                        System.out.println("Subtotal: $" + order.getSubtotal());
-                        System.out.println("Checkout is not yet implemented.");
+                    // Checks if customer confirms
+                    if (checkoutMenu.checkoutDisplay(order)) {
+                        // Creates receipt for current order
+                        Receipt receipt = new Receipt(order);
+                        try {
+                            // Saving receipt
+                            Path receiptPath = receiptWriter.saveReceipt(receipt);
+                            // Displays confirmation
+                            System.out.println();
+                            System.out.println("Your order is confirmed");
+                            System.out.println("Receipt saved!");
+                            // Displays receipt's file location
+                            System.out.println("Receipt: " + receiptPath.toAbsolutePath());
+                            System.out.println("Thank you for your order from Lord of the Slices!");
+                            // Ends order and returns to menu
+                            ordering = false;
+                        }
+                        catch (IOException e) {
+                            // Handling errors for saving receipts
+                            System.out.println("Unable to save receipt.");
+                            System.out.println("Error: " + e.getMessage());
+                            System.out.println("Your order has been saved though.");
+                            System.out.println("Please try to check out again.");
+                        }
                     }
                 }
                 // Cancels current order
