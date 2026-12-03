@@ -40,6 +40,6 @@ public class Drink implements OrderItem {
     // Returns description of the drink
     @Override
     public String getDescription() {
-        return size + " " + flavor;
+        return size + " " + flavor.name().replace("_", " ");
     }
 }
