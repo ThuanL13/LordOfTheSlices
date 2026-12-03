@@ -12,11 +12,7 @@ public class ReceiptWriter {
     // Constructor
     // Default constructor for the application
     public ReceiptWriter() {
-        this(Path.of("receipts"));
-    }
-    // Allows a custom directory to be provided
-    public ReceiptWriter(Path receiptDirectory) {
-        this.receiptDirectory = receiptDirectory;
+        this.receiptDirectory = Path.of("receipts");
     }
     // Saves receipt and returns file location
     public Path saveReceipt(Receipt receipt) throws IOException {
