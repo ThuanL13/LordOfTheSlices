@@ -9,10 +9,14 @@ import java.time.format.DateTimeFormatter;
 public class ReceiptWriter {
     // Stores location of receipts directory
     private final Path receiptDirectory;
-    // Constructor
-    // Default constructor for the application
+    // Constructors
+    // Default constructor for the main application
     public ReceiptWriter() {
-        this.receiptDirectory = Path.of("receipts");
+        this(Path.of("receipts"));
+    }
+    // Overloaded constructor for custom directories
+    public ReceiptWriter(Path receiptDirectory) {
+        this.receiptDirectory = receiptDirectory;
     }
     // Saves receipt and returns file location
     public Path saveReceipt(Receipt receipt) throws IOException {
