@@ -11,7 +11,7 @@ public class OrderMenu {
     // Displays order menu
     public String orderDisplay() {
         while (true) {
-            System.out.println("\n==============================");
+            System.out.println("\n===============================");
             System.out.println("       LORD OF THE SLICES");
             System.out.println("           ORDER MENU");
             System.out.println("================================");
