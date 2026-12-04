@@ -28,11 +28,8 @@ public class PizzaMenu {
 
         // Creates the pizza using selected crust and size
         Pizza pizza = new Pizza(size, crust);
-        // Asking customer if they want stuffed crust
-        pizza.setStuffedCrust(readYesOrNo("Add stuffed crust for $1.00?"));
-        // Customize the pizza
-        selectSauces(pizza);
-        selectToppings(pizza);
+        // Customize pizza w/ reusable method
+        customizePizza(pizza);
         // Display the completed pizza
         System.out.println();
         System.out.println("Pizza completed!");
