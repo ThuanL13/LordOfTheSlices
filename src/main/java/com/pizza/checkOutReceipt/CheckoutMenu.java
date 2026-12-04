@@ -1,6 +1,7 @@
 package com.pizza.checkOutReceipt;
 
 import com.pizza.model.Order;
+import com.pizza.util.OrderFormatter;
 
 import java.util.Locale;
 import java.util.Scanner;
@@ -19,18 +20,22 @@ public class CheckoutMenu {
             System.out.println("Please add a food or drink to checkout.");
             return false;
         }
+        // Creates reusable checkout separator
+        String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+
+        // Displays checkout header
         System.out.println();
-        System.out.println("================================");
+        System.out.println(doubleLine);
         System.out.println("       LORD OF THE SLICES");
         System.out.println("            CHECKOUT");
-        System.out.println("================================");
-        // Displays all items in the order
-        System.out.println(order.getDescription());
-        // Displays the order subtotal
-        System.out.println("--------------------------------");
-        System.out.println("Subtotal: $" + order.getSubtotal());
-        System.out.println("--------------------------------");
+        System.out.println(doubleLine);
 
+        // Displays all items using shared order formatting
+        System.out.print(OrderFormatter.formatItems(order));
+        // Displays the aligned order subtotal
+        System.out.print(OrderFormatter.formatPrice("Subtotal:", order.getSubtotal()));
+        // Displays closing separator
+        System.out.println(doubleLine);
         // Allows customer to confirm or cancel checkout
         while (true) {
             System.out.println();

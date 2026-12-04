@@ -6,7 +6,7 @@ import com.pizza.model.DrinkSize;
 
 import java.util.Locale;
 import java.util.Scanner;
-
+import com.pizza.util.InputValidator;
 public class DrinkMenu {
     private final Scanner read;
 
@@ -35,7 +35,6 @@ public class DrinkMenu {
 
         return drink;
     }
-
     // Allows customer to choose drink size
     private DrinkSize selectSize() {
         System.out.println("\nChoose a drink size: ");
@@ -43,7 +42,7 @@ public class DrinkMenu {
         System.out.println("2) Medium - $2.50");
         System.out.println("3) Large - $3.00");
 
-        int choice = readNumber("Choose an option: ", 1, 3);
+        int choice = InputValidator.readNumber(read,"Choose an option: ", 1, 3);
 
         return switch (choice) {
             case 1 -> DrinkSize.SMALL;
@@ -53,7 +52,6 @@ public class DrinkMenu {
                     "Unavailable size: " + choice);
         };
     }
-
     // Allows customer to choose drink flavor
     private DrinkFlavor selectFlavor() {
         // Stores all drink flavors in array
@@ -63,11 +61,10 @@ public class DrinkMenu {
         for (int i = 0; i < flavors.length; i++) {
             System.out.println((i + 1) + ") " + formatName(flavors[i]));
         }
-        int choice = readNumber("Choose an option: ", 1, flavors.length);
+        int choice = InputValidator.readNumber(read,"Choose an option: ", 1, flavors.length);
         // Converts menu selection to an array index
         return flavors[choice - 1];
     }
-
     // Reads and validates numeric input
     private int readNumber(String prompt, int min, int max) {
         while (true) {

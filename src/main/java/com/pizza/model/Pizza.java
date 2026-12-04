@@ -3,11 +3,11 @@ package com.pizza.model;
 import com.pizza.pricing.PizzaPricing;
 
 import java.math.BigDecimal;
+
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.lang.StringBuilder;
 
 public class Pizza implements OrderItem{
     // Stores selected pizza size
@@ -20,6 +20,8 @@ public class Pizza implements OrderItem{
     private EnumSet<Sauce> sauces;
     // Stores whether stuffed crust was chosen
     private boolean stuffedCrust;
+    // Stores signature pizza name
+    private String signatureName;
 
     // Constructor
     public Pizza(PizzaSize size, Crust crust) {
@@ -63,6 +65,14 @@ public class Pizza implements OrderItem{
     public EnumSet<Sauce> getSauces() {
         return sauces;
     }
+    // Returns signature pizza name
+    public String getSignatureName() {
+        return signatureName;
+    }
+    // Assigns signature name to pizza
+    public void setSignatureName(String signatureName) {
+        this.signatureName = signatureName;
+    }
     // Adds topping to pizza
     public void addToppings(Topping topping) {
         // Adds one portion of selected topping
@@ -104,8 +114,13 @@ public class Pizza implements OrderItem{
         StringBuilder description = new StringBuilder();
         // Adds pizza size
         description.append(size);
-        // Adds the word "pizza"
-        description.append(" pizza ");
+        // Checks whether pizz is a signature pizza
+        if (signatureName != null && !signatureName.isBlank()) {
+            description.append(" ").append(signatureName);
+        }
+        else {
+            description.append(" pizza");
+        }
         // Adds crust info
         description.append(", ")
                 .append(crust)
@@ -122,7 +137,7 @@ public class Pizza implements OrderItem{
             List<String> toppingDescriptions = toppings.entrySet()
                     .stream()
                     // Converts each topping entry to text for reading
-                    .map(entry -> entry.getKey() +
+                    .map(entry -> entry.getKey().name().replace("_", " ") +
                             " x" + entry.getValue())
                     .toList(); // Collects description to list
             // Joins topping descriptions with commas
@@ -135,6 +150,7 @@ public class Pizza implements OrderItem{
             // Converts sauce enum values to text for reading, and joins with commas
             description.append(sauces.stream()
                     .map(Sauce::name)
+                    .map(name -> name.replace("_", " "))
                     .sorted()
                     .collect(java.util.stream.Collectors.joining(", ")));
         }

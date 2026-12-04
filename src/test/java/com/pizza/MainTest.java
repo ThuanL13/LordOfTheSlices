@@ -69,4 +69,11 @@ class MainTest {
         assertEquals(0, new BigDecimal("3.00").compareTo(drink.getPrice())
         );
     }
+    // Tests selecting the signature pizza option
+    @Test
+    void orderMenuSignaturePizza() {
+        Scanner read = new Scanner("S\n");
+        OrderMenu orderMenu = new OrderMenu(read);
+        assertEquals("S", orderMenu.orderDisplay());
+    }
 }
