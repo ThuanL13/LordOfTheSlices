@@ -102,4 +102,13 @@ public final class OrderFormatter {
         // Left-aligns label and right-aligns price
         return String.format(Locale.US, "%-" + labelWidth + "s%" + priceWidth + "s\n", label, amount);
     }
+    // Returns wrapped text for displaying in console menus
+    public static String wrapText(String text) {
+        // Creates a StringBuilder to store wrapped text
+        StringBuilder summary = new StringBuilder();
+        // Reuses existing word-wrapping logic
+        appendWrapped(summary, text);
+        // Returns the formatted text
+        return summary.toString();
+    }
 }
