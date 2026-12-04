@@ -41,6 +41,8 @@ public class SignaturePizzas {
     // Creates new pizza using signature recipes
     public Pizza createPizza(PizzaSize size) {
         Pizza pizza = new Pizza(size, crust);
+        // Assigns signature pizza name
+        pizza.setSignatureName(name);
         // Adds signature sauce
         pizza.addSauce(sauce);
         // Adding 1 portion of each signature pizza's topping
