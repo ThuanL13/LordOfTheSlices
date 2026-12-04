@@ -7,6 +7,7 @@ import com.pizza.model.Topping;
 import java.util.Scanner;
 import java.util.Locale;
 import com.pizza.util.InputValidator;
+import com.pizza.util.OrderFormatter;
 
 public class PizzaMenu {
     private final Scanner read;
@@ -15,11 +16,15 @@ public class PizzaMenu {
     }
     // Builds customized pizza
     public Pizza pizzaDisplay() {
+        // Creates reusable menu separator
+        String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+
+// Displays custom pizza header
         System.out.println();
-        System.out.println("================================");
+        System.out.println(doubleLine);
         System.out.println("       LORD OF THE SLICES");
         System.out.println("          CUSTOM PIZZA");
-        System.out.println("================================");
+        System.out.println(doubleLine);
 
         // Select pizza size
         PizzaSize size = selectSize();
@@ -30,11 +35,20 @@ public class PizzaMenu {
         Pizza pizza = new Pizza(size, crust);
         // Customize pizza w/ reusable method
         customizePizza(pizza);
-        // Display the completed pizza
+        // Displays the completed pizza
         System.out.println();
+        System.out.println(doubleLine);
         System.out.println("Pizza completed!");
-        System.out.println(pizza.getDescription());
-        System.out.println("Price: $" + pizza.getPrice());
+        System.out.println(doubleLine);
+
+        // Displays wrapped pizza description
+        System.out.print(OrderFormatter.wrapText(pizza.getDescription()));
+        System.out.println();
+
+        // Displays aligned pizza price
+        System.out.print(OrderFormatter.formatPrice("Price:", pizza.getPrice()));
+
+        System.out.println(doubleLine);
 
         return pizza;
     }
@@ -44,7 +58,7 @@ public class PizzaMenu {
         System.out.println("1) Personal (8\") - $8.50");
         System.out.println("2) Medium (12\") - $12.00");
         System.out.println("3) Large (16\") - $16.50");
-        int choice = InputValidator.readNumber(read,"Choose an option", 1,3);
+        int choice = InputValidator.readNumber(read,"Choose an option: ", 1,3);
         return switch (choice) {
             case 1 -> PizzaSize.PERSONAL;
             case 2 -> PizzaSize.MEDIUM;
@@ -77,8 +91,12 @@ public class PizzaMenu {
                     1, Integer.MAX_VALUE);
             // Add the selected quantity to the pizza
             pizza.addTopping(topping, quantity);
-            System.out.println(quantity + " portions of " + formatName(topping) + " added.");
-            System.out.println("Current price: $" + pizza.getPrice());
+            // Displays wrapped topping confirmation
+            System.out.print(OrderFormatter.wrapText(quantity +
+                    " portions of " + formatName(topping) + " added."));
+
+            // Displays aligned current price
+            System.out.print(OrderFormatter.formatPrice("Current price:", pizza.getPrice()));
         }
     }
     // Reusable method for choosing enum values
@@ -103,7 +121,7 @@ public class PizzaMenu {
     // reads and validates yes or no input
     private boolean readYesOrNo(String prompt) {
         while (true) {
-            System.out.println(prompt + "(Y/N): ");
+            System.out.println(prompt + " (Y/N): ");
             String choice = read.nextLine().trim().toUpperCase(Locale.ROOT);
             if (choice.equals("Y")) {
                 return true;

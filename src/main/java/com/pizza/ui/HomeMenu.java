@@ -1,4 +1,5 @@
 package com.pizza.ui;
+import java.util.Locale;
 import java.util.Scanner;
 public class HomeMenu {
     private final Scanner read;
@@ -16,7 +17,7 @@ public class HomeMenu {
             System.out.println("X) Exit");
             System.out.print("Please choose an option: ");
             // Reads user choice and trims extra spacing
-            String choice = read.nextLine().trim().toUpperCase();
+            String choice = read.nextLine().trim().toUpperCase(Locale.ROOT);
             // Return N when the customer wants to start an order
             if (choice.equals("N")) {
                 return "N";
