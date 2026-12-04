@@ -4,6 +4,7 @@ import com.pizza.model.GarlicKnots;
 import java.util.Scanner;
 
 import com.pizza.util.InputValidator;
+import com.pizza.util.OrderFormatter;
 
 public class GarlicKnotsMenu {
     private final Scanner read;
@@ -14,11 +15,15 @@ public class GarlicKnotsMenu {
 
     // Building Garlic Knots order
     public GarlicKnots garlicKnotsDisplay() {
+        // Creates reusable menu separator
+        String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+
+        // Displays garlic knots header
         System.out.println();
-        System.out.println("================================");
+        System.out.println(doubleLine);
         System.out.println("       LORD OF THE SLICES");
-        System.out.println("         GARLIC KNOTS");
-        System.out.println("================================");
+        System.out.println("          GARLIC KNOTS");
+        System.out.println(doubleLine);
         System.out.println("\nGarlic knots: $1.50 per serving");
 
         // Customer selects the amount of servings they want
