@@ -1,0 +1,25 @@
+================================
+       LORD OF THE SLICES
+        CUSTOMER RECEIPT
+================================
+Date: 12/04/2026 01:51:22 AM
+--------------------------------
+PERSONAL Return of the King
+REGULAR crust
+Stuffed crust
+
+Toppings:
+  MOZZARELLA x1
+  ONIONS x1
+
+Sauces:
+  BBQ
+
+Price:                    $10.25
+--------------------------------
+Total:                    $10.25
+================================
+
+     Thank you for visiting
+       Lord of the Slices!
+
