@@ -5,6 +5,11 @@ import com.pizza.model.PizzaSize;
 import com.pizza.ui.PizzaMenu;
 import com.pizza.util.InputValidator;
 
+import com.pizza.model.Topping;
+import com.pizza.model.Sauce;
+import java.util.ArrayList;
+import java.util.Locale;
+
 import java.util.List;
 import java.util.Scanner;
 public class SignaturePizzasMenu {
@@ -60,21 +65,85 @@ public class SignaturePizzasMenu {
         PizzaSize size = pizzaMenu.selectSize();
         // Creates new pizza using chosen recipe
         Pizza pizza = selectedRecipe.createPizza(size);
+
         // Displays original recipe and starting price
         System.out.println();
         System.out.println("Included ingredients: ");
         System.out.println(selectedRecipe.getIngredients());
+        System.out.println("Starting Price: $" + pizza.getPrice());
+
         // Allows customer to customize the pizza further
         System.out.println();
         System.out.println("Customize your signature pizza.");
-        System.out.println("Select 0 when done adding sauces or toppings.");
+        System.out.println("Select 0 when done removing or adding ingredients.");
+        removeToppings(pizza);
+        removeSauces(pizza);
+        // Allows additional customization
         pizzaMenu.customizePizza(pizza);
+
         // Displays completed signature pizza
         System.out.println();
         System.out.println("Signature pizza completed!");
-        System.out.println(selectedRecipe.getName());
         System.out.println(pizza.getDescription());
         System.out.println("Price: $" + pizza.getPrice());
         return pizza;
+    }
+    // Allows to remove toppings
+    private void removeToppings(Pizza pizza) {
+        while (!pizza.getToppings().isEmpty()) {
+            // Creates list of toppings currently on pizza
+            List<Topping> toppings = new ArrayList<>(pizza.getToppings().keySet());
+            System.out.println("\nRemove any unwanted toppings: ");
+            // Displays only toppings currently on pizza
+            for (int i = 0; i < toppings.size(); i++) {
+                Topping topping = toppings.get(i);
+                System.out.println((i + 1) +") " + formatName(topping) +
+                        " x" + pizza.getToppings().get(topping));
+            }
+            System.out.println("0) Done");
+            // Using shared numeric input validation
+            int choice = InputValidator.readNumber(read,
+                    "Choose a topping to remove: ", 0, toppings.size());
+            // Stops removing toppings
+            if (choice == 0) {
+                return;
+            }
+            // Retrieves selected topping
+            Topping topping = toppings.get(choice - 1);
+            // Removing topping from pizza
+            pizza.removeTopping(topping);
+            System.out.println(formatName(topping) + " removed.");
+            // Displaying updated priced
+            System.out.println("Current price: $" + pizza.getPrice());
+        }
+    }
+    // Allows customer to remove unwanted sauces
+    private void removeSauces(Pizza pizza) {
+        while (!pizza.getSauces().isEmpty()) {
+            // Creates list of sauces on pizza
+            List<Sauce> sauces = new ArrayList<>(pizza.getSauces());
+            System.out.println("\nRemove any unwanted sauces: ");
+            // Displays sauces on pizza
+            for (int i = 0; i < sauces.size(); i++) {
+                System.out.println((i + 1) +") " + formatName(sauces.get(i)));
+            }
+            System.out.println("0) Done");
+            // Using numeric input validation
+            int choice = InputValidator.readNumber(read,
+                    "Choose a sauce to remove: ", 0, sauces.size());
+            // Stops removing sauces
+            if (choice == 0) {
+                return;
+            }
+            // Retrieves and removes chosen sauces
+            Sauce sauce = sauces.get(choice - 1);
+            pizza.removeSauce(sauce);
+            System.out.println(formatName(sauce) + " removed.");
+        }
+    }
+    // Converts enums constants to readable names
+    private String formatName(Enum<?> value) {
+        String name = value.name().toLowerCase(Locale.ROOT).replace("_", " ");
+        return name.substring(0,1).toUpperCase(Locale.ROOT) + name.substring(1);
     }
 }
