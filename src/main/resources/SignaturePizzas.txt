@@ -1,0 +1,7 @@
+The Fellowship of the Slice|A classic supreme pizza combining savory meats and fresh vegetables.|REGULAR|MARINARA|MOZZARELLA,PEPPERONI,SAUSAGE,MUSHROOMS,BELL_PEPPERS,ONIONS,OLIVES
+One Slice to Rule Them All|A hearty meat lovers pizza loaded with five savory meats.|THICK|MARINARA|MOZZARELLA,PEPPERONI,SAUSAGE,HAM,BACON,MEATBALL
+Mount Doom|A fiery buffalo chicken pizza with a spicy kick.|REGULAR|BUFFALO|MOZZARELLA,CHICKEN,ONIONS
+The Shire|A garden-inspired pizza filled with fresh vegetables.|THIN|MARINARA|MOZZARELLA,SPINACH,TOMATOES,MUSHROOMS,BELL_PEPPERS,OLIVES
+The White Wizard|A creamy Alfredo pizza featuring three delicious cheeses.|THIN|ALFREDO|MOZZARELLA,PARMESAN,RICOTTA,SPINACH
+The Two Toppings|A classic combination of pepperoni and Italian sausage.|REGULAR|MARINARA|MOZZARELLA,PEPPERONI,SAUSAGE
+Return of the King|A smoky BBQ chicken pizza with a sweet and savory finish.|REGULAR|BBQ|MOZZARELLA,CHICKEN,ONIONS
