@@ -12,6 +12,8 @@ import com.pizza.bonus.SignaturePizzasLoader;
 import com.pizza.bonus.SignaturePizzasMenu;
 import com.pizza.model.SignaturePizzas;
 import com.pizza.model.Pizza;
+import com.pizza.util.OrderFormatter;
+
 import java.util.List;
 
 public class Main {
@@ -28,7 +30,8 @@ public class Main {
         }
         catch (IOException e) {
             System.out.println("Unable to load signature pizzas.");
-            System.out.println("Error: " + e.getMessage());
+            // Displays wrapped error message
+            System.out.print(OrderFormatter.wrapText("Error: " + e.getMessage()));
             // Allows continued running without signature pizzas
             recipes = List.of();
         }
@@ -47,8 +50,12 @@ public class Main {
                 case "X" -> running = false;
             }
         }
+        // Displays farewell message
         System.out.println();
-        System.out.println("Thank you for visiting Lord of the Slices!");
+        System.out.println("=".repeat(OrderFormatter.WIDTH));
+        System.out.println("     Thank you for visiting");
+        System.out.println("       Lord of the Slices!");
+        System.out.println("=".repeat(OrderFormatter.WIDTH));
         // Closes Scanner when application exits
         read.close();
     }
@@ -57,7 +64,7 @@ public class Main {
     private static void handleOrder(Scanner read, List<SignaturePizzas> recipes) {
         Order order = new Order();
         // Creates menu using shared scanner
-        OrderMenu orderMenu = new OrderMenu(read);
+        OrderMenu orderMenu =  new OrderMenu(read);
         PizzaMenu pizzaMenu = new PizzaMenu(read);
         DrinkMenu drinkMenu = new DrinkMenu(read);
         GarlicKnotsMenu garlicKnotsMenu = new GarlicKnotsMenu(read);
@@ -95,27 +102,44 @@ public class Main {
                         try {
                             // Saving receipt
                             Path receiptPath = receiptWriter.saveReceipt(receipt);
-                            // Displays confirmation
+                            // Displays order confirmation
+                            String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+
                             System.out.println();
-                            System.out.println("Your order is confirmed");
+                            System.out.println(doubleLine);
+                            System.out.println("        ORDER CONFIRMED");
+                            System.out.println(doubleLine);
+
+                            System.out.println("Your order is confirmed!");
                             System.out.println("Receipt saved!");
+
                             // Displays receipt's file location
-                            System.out.println("Receipt: " + receiptPath.toAbsolutePath());
-                            System.out.println("Thank you for your order from Lord of the Slices!");
+                            System.out.println();
+                            System.out.println("Receipt location:");
+                            System.out.println(receiptPath.toAbsolutePath());
+
+                            // Displays thank-you message
+                            System.out.println();
+                            System.out.println("    Thank you for your order");
+                            System.out.println("      from Lord of the Slices!");
+                            System.out.println(doubleLine);
+
                             // Ends order and returns to menu
                             ordering = false;
                         }
                         catch (IOException e) {
                             // Handling errors for saving receipts
                             System.out.println("Unable to save receipt.");
-                            System.out.println("Error: " + e.getMessage());
+                            // Displays wrapped error message
+                            System.out.print(OrderFormatter.wrapText("Error: " + e.getMessage()));
                             System.out.println("Your order has been preserved.");
                             System.out.println("Please try to check out again.");
                         }
                     }
                 }
                 // Cancels current order
-                case "X" -> {System.out.println("Order cancelled.");
+                case "X" -> {
+                    System.out.println("Order cancelled.");
                     ordering = false;
                 }
             }
