@@ -7,6 +7,8 @@ import com.pizza.model.DrinkSize;
 import java.util.Locale;
 import java.util.Scanner;
 import com.pizza.util.InputValidator;
+import com.pizza.util.OrderFormatter;
+
 public class DrinkMenu {
     private final Scanner read;
 
@@ -16,11 +18,15 @@ public class DrinkMenu {
 
     // Builds custom drink
     public Drink drinkDisplay() {
+        // Creates reusable menu separator
+        String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+
+        // Displays drink menu header
         System.out.println();
-        System.out.println("================================");
+        System.out.println(doubleLine);
         System.out.println("       LORD OF THE SLICES");
-        System.out.println("            DRINK MENU");
-        System.out.println("================================");
+        System.out.println("           DRINK MENU");
+        System.out.println(doubleLine);
 
         // Customer selects drink size and flavor
         DrinkSize size = selectSize();
@@ -28,10 +34,19 @@ public class DrinkMenu {
 
         // Creates the drink
         Drink drink = new Drink(flavor, size);
+        // Displays completed drink selection
         System.out.println();
+        System.out.println(doubleLine);
         System.out.println("Drink completed!");
-        System.out.println(drink.getDescription());
-        System.out.println("Price: $" + drink.getPrice());
+        System.out.println(doubleLine);
+
+        // Displays wrapped drink description
+        System.out.print(OrderFormatter.wrapText(drink.getDescription()));
+        System.out.println();
+
+        // Displays aligned drink price
+        System.out.print(OrderFormatter.formatPrice("Price:", drink.getPrice()));
+        System.out.println(doubleLine);
 
         return drink;
     }
@@ -64,19 +79,6 @@ public class DrinkMenu {
         int choice = InputValidator.readNumber(read,"Choose an option: ", 1, flavors.length);
         // Converts menu selection to an array index
         return flavors[choice - 1];
-    }
-    // Reads and validates numeric input
-    private int readNumber(String prompt, int min, int max) {
-        while (true) {
-            System.out.println(prompt);
-            try {
-                int number = Integer.parseInt(read.nextLine().trim());
-                if (number >= min && number <= max) {
-                    return number;
-                }
-            } catch (NumberFormatException e) {}
-            System.out.println("Invalid choice. Please try again.");
-        }
     }
     // Converts enum names to readable menu
     private String formatName(Enum<?> value) {
