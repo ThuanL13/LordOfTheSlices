@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class SignaturePizzasLoader {
     // Loads all signature pizza recipes
@@ -30,7 +29,8 @@ public class SignaturePizzasLoader {
             String line;
             int lineNumber = 0;
             // Reads file 1 line at a time
-            while ((line = bufReader.readLine()) != null) {lineNumber++;
+            while ((line = bufReader.readLine()) != null) {
+                lineNumber++;
             // Skips empty lines
                 if (line.isBlank()) {
                     continue;
