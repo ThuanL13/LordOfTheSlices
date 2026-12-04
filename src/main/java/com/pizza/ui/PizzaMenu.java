@@ -122,4 +122,13 @@ public class PizzaMenu {
         String name = value.name().toLowerCase(Locale.ROOT).replace("_", " ");
         return name.substring(0,1).toUpperCase(Locale.ROOT) + name.substring(1);
     }
+    // Allows customization of any pizza
+    public void customizePizza(Pizza pizza) {
+        // Asks customer if they want stuffed crust
+        pizza.setStuffedCrust(readYesOrNo("Add stuffed crust for $1.00"));
+        // Allows additional sauces
+        selectSauces(pizza);
+        // Allows additional toppings
+        selectToppings(pizza);
+    }
 }
