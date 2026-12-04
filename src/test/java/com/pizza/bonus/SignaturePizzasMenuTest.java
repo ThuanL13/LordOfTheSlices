@@ -142,15 +142,18 @@ class SignaturePizzasMenuTest {
     }
     // Tests displaying signature pizza name on receipt
     @Test
-    void testSignaturePizzaReceipt() {
+    void signaturePizzaReceipt() {
         SignaturePizzas recipe = createSampleRecipe();
         Pizza pizza = recipe.createPizza(PizzaSize.MEDIUM);
         Order order = new Order();
         order.addItem(pizza);
         Receipt receipt = new Receipt(order);
         String contents = receipt.generateReceipt();
+        String normalizedContents = contents.replaceAll("\\s+", " ");
+        // Verifies signature pizza name
         assertTrue(contents.contains("Mount Doom"));
-        assertTrue(contents.contains("Total: $15.50"));
+        // Verifies correct receipt total
+        assertTrue(normalizedContents.contains("Total: $15.50"));
     }
     // Tests when signature pizzas are unavailable
     @Test
@@ -199,4 +202,5 @@ class SignaturePizzasMenuTest {
         // Stuffed crust adds $1.00
         assertEquals(0, new BigDecimal("16.50").compareTo(pizza.getPrice()));
     }
+
 }

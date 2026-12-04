@@ -1,8 +1,9 @@
 package com.pizza.checkOutReceipt;
 
 import com.pizza.model.Order;
-import com.pizza.model.OrderItem;
+import com.pizza.util.OrderFormatter;
 
+import java.util.Locale;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -15,49 +16,43 @@ public class Receipt {
         this.order = order;
         this.dateTime = LocalDateTime.now();
     }
-
     // Returns the date and time of the receipt
     public LocalDateTime getDateTime() {
         return dateTime;
     }
-
     // Formats and returns the completed receipt
     public String generateReceipt() {
-        // Used to build the receipt one section at a time
         StringBuilder receipt = new StringBuilder();
+
         // Formats the date and time for the customer
         DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
-        // Receipt header
-        receipt.append("================================\n");
-        receipt.append("       LORD OF THE SLICES\n");
-        receipt.append("         CUSTOMER RECEIPT\n");
-        receipt.append("================================\n");
-        // Adds the date and time
-        receipt.append("Date: ")
-                .append(dateTime.format(formatter))
-                .append("\n");
-        receipt.append("--------------------------------\n");
+                DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a", Locale.US);
 
-        // Loops through every item in the order
-        for (OrderItem item : order.getItems()) {
-            // Adds the item's description
-            receipt.append(item.getDescription())
-                    .append("\n");
-            // Adds the item's price
-            receipt.append("Price: $")
-                    .append(item.getPrice())
-                    .append("\n\n");
-        }
+        // Creates reusable separators
+        String doubleLine = "=".repeat(OrderFormatter.WIDTH);
+        String singleLine = "-".repeat(OrderFormatter.WIDTH);
+
+        // Receipt header
+        receipt.append(doubleLine).append("\n");
+        receipt.append("       LORD OF THE SLICES\n");
+        receipt.append("        CUSTOMER RECEIPT\n");
+        receipt.append(doubleLine).append("\n");
+
+        // Adds the date and time
+        receipt.append("Date: ").append(dateTime.format(formatter)).append("\n");
+        receipt.append(singleLine).append("\n");
+        // Uses shared order formatting
+        receipt.append(OrderFormatter.formatItems(order));
+
         // Adds the total cost of the order
-        receipt.append("--------------------------------\n");
-        receipt.append("Total: $")
-                .append(order.getSubtotal())
-                .append("\n");
-        receipt.append("================================\n");
-        receipt.append(
-                "Thank you for visiting Lord of the Slices!\n");
-        // Converting StringBuilder to string
+        receipt.append(OrderFormatter.formatPrice("Total:", order.getSubtotal()));
+        // Receipt footer
+        receipt.append(doubleLine).append("\n");
+        receipt.append("\n");
+        receipt.append("     Thank you for visiting\n");
+        receipt.append("       Lord of the Slices!\n");
+        receipt.append("\n");
+
         return receipt.toString();
     }
 }
