@@ -32,11 +32,20 @@ public class GarlicKnotsMenu {
         // Creates garlic knots using inputted quantity
         GarlicKnots garlicKnots = new GarlicKnots(quantity);
 
-        // Displays selection
+        // Displays completed garlic knots selection
         System.out.println();
+        System.out.println(doubleLine);
         System.out.println("Garlic knots added!");
-        System.out.println(garlicKnots.getDescription());
-        System.out.println("Price: $" + garlicKnots.getPrice());
+        System.out.println(doubleLine);
+
+        // Displays wrapped description
+        System.out.print(OrderFormatter.wrapText(garlicKnots.getDescription()));
+        System.out.println();
+
+        // Displays aligned price
+        System.out.print(OrderFormatter.formatPrice("Price:", garlicKnots.getPrice()));
+        System.out.println(doubleLine);
+
         return garlicKnots;
     }
 }
