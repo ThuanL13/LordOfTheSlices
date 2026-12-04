@@ -42,7 +42,7 @@ public class PizzaMenu {
         return pizza;
     }
     // Having customers choose pizza size
-    private PizzaSize selectSize() {
+    public PizzaSize selectSize() {
         System.out.println("\nChoose a pizza size");
         System.out.println("1) Personal (8\") - $8.50");
         System.out.println("2) Medium (12\") - $12.00");
