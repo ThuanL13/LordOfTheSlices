@@ -20,7 +20,7 @@ public class ReceiptWriter {
     }
     // Saves receipt and returns file location
     public Path saveReceipt(Receipt receipt) throws IOException {
-        // Creates receipt directory if it already exist
+        // Creates receipt directory if it doesn't already exist
         Files.createDirectories(receiptDirectory);
         // filename format
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
