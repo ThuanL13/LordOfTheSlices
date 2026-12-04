@@ -1,0 +1,29 @@
+================================
+       LORD OF THE SLICES
+        CUSTOMER RECEIPT
+================================
+Date: 12/04/2026 12:27:00 AM
+--------------------------------
+LARGE The White Wizard
+THIN crust
+Stuffed crust
+
+Toppings:
+  MOZZARELLA x1
+  PARMESAN x1
+  RICOTTA x1
+  SPINACH x1
+  BASIL x2
+
+Sauces:
+  ALFREDO
+  PESTO
+
+Price:                    $24.25
+--------------------------------
+Total:                    $24.25
+================================
+
+     Thank you for visiting
+       Lord of the Slices!
+
